@@ -4,7 +4,7 @@
  * @param {string} cidr - Valid CIDR notation that is to be converted into subnet mask format.
  * @returns {string} Subnet mask created from CIDR inputted.
  */
-function cidrToSm(cidr) {
+export function cidrToSubnetMask(cidr) {
     // Get IP address
     let slashLocation = cidr.indexOf("/");
     const ipAddress = cidr.substring(0, slashLocation);
@@ -43,21 +43,19 @@ function cidrToSm(cidr) {
     });
 
     // Put together and return decimal subnet mask
-    const output = `${octets[0]}.${octets[1]}.${octets[2]}.${octets[3]}`;
-
-    return output;
+    return octets.join(".");
 }
 
 /**
  * Convert subnet mask to CIDR. 
  * 
- * @param {string} sm - Valid subnet mask that is to be converted to CIDR prefix length.
+ * @param {string} subnetMask - Valid subnet mask that is to be converted to CIDR prefix length.
  * @param {string} [ip] - Optional IP that is to be prepended to CIDR prefix length, returning proper CIDR notation.
- * @returns {string}
+ * @returns {string} CIDR created from subnet mask inputted.
  */
-function smToCidr(sm, ip) {
+export function subnetMaskToCidr(subnetMask, ip) {
     // Split octets and convert to binary
-    let octets = sm.split(".");
+    let octets = subnetMask.split(".");
     octets.forEach((e, i, a) => {
         a[i] = parseInt(e).toString(2);
     });
@@ -74,6 +72,7 @@ function smToCidr(sm, ip) {
         else break;
     }
 
+    // Return CIDR notation if IP provided, else return prefix length preceded by /
     if (ip) return ip + "/" + prefixLength;
     else return "/" + prefixLength;
 }
