@@ -1,4 +1,28 @@
 /**
+ * Extract IPv4 address from CIDR ntation.
+ * 
+ * @param {string} cidr - Valid CIDR notation that IPv4 address is to be extracted from.
+ * @returns {string} IPv4 address extracted from inputted CIDR.
+ */
+export function getIpv4AddressFromCidr(cidr) {
+    // Isolate and return IPv4 address from CIDR
+    const slashLocation = cidr.indexOf("/");
+    return cidr.substring(0, slashLocation);
+}
+
+/**
+ * Extract prefix length from CIDR notation.
+ * 
+ * @param {string} cidr - Valid CIDR notation that prefix length is to be extracted from.
+ * @returns {number} Prefix length extracted from inputted CIDR.
+ */
+export function getPrefixLengthFromCidr(cidr) {
+    // Isolate and return prefix length from CIDR
+    const slashLocation = cidr.indexOf("/");
+    return parseInt(cidr.substring(slashLocation+1), 10);
+}
+
+/**
  * Convert CIDR to subnet mask.
  * 
  * @param {string} cidr - Valid CIDR notation that is to be converted into subnet mask format.
@@ -6,11 +30,10 @@
  */
 export function cidrToSubnetMask(cidr) {
     // Get IP address
-    let slashLocation = cidr.indexOf("/");
-    const ipAddress = cidr.substring(0, slashLocation);
+    const ipAddress = getIpv4AddressFromCidr(cidr);
 
     // Get prefix length
-    const prefixLength = parseInt(cidr.substring(slashLocation+1), 10);
+    const prefixLength = getPrefixLengthFromCidr(cidr);
 
     // Create blank binary subnet mask octets that will be filled based on prefix length
     let octets = [
