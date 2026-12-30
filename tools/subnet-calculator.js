@@ -1,16 +1,5 @@
 import { getIpv4AddressFromCidr, getPrefixLengthFromCidr, cidrToSubnetMask } from "./cidr-and-subnet-mask-converter.js";
 
-/*
-Find:
-    - Subnet Mask DONE
-    - Network address DONE
-    - Broadcast address DONE
-    - First usable IP address DONE
-    - Last usable IP address DONE
-    - Total IP addresses 
-    - Number of usable hosts
-*/
-
 /**
  * Calculate network address from inputted IPv4 address and subnet mask.
  * 
@@ -93,6 +82,28 @@ export function calculateLastUsableIpv4Address(broadcastAddress) {
     return broadcastAddressOctets.join(".");
 }
 
+/**
+ * Calculate number of total IPv4 addresses in inputted prefix length. 
+ * 
+ * @param {number} prefixLength - Valid prefix length to calculate total IPv4 addresses.
+ * @returns {number} Number of total IPv4 addresses with inputted prefix length.
+ */
+export function calculateTotalIpv4Addresses(prefixLength) {
+    // Calculate and return total IPv4 addresses by evaluating 2^(32-prefixLength)
+    return 2**(32-prefixLength);
+}
+
+/**
+ * Calculate number of usable hosts in inputted prefix length. 
+ * 
+ * @param {number} prefixLength - Valid prefix length to calculate usable hosts.
+ * @returns {number} Number of usable hosts with inputted prefix length.
+ */
+export function calculateTotalUsableHosts(prefixLength) {
+    // Calculate and return total usable hosts by evaluating totalIpv4Addresses - 2
+    return calculateTotalIpv4Addresses(prefixLength) - 2;
+}
+
 export function calculateSubnet(cidr) {
     // Separate IPv4 address and prefix length
     const ipv4Address = getIpv4AddressFromCidr(cidr);
@@ -111,12 +122,21 @@ export function calculateSubnet(cidr) {
     const firstUsableIpv4Address = calculateFirstUsableIpv4Address(networkAddress);
     const lastUsableIpv4Address = calculateLastUsableIpv4Address(broadcastAddress);
 
-    // 
+    // Calculate total number of IPv4 addresses
+    const totalIpv4Addresses = calculateTotalIpv4Addresses(prefixLength);
+
+    // Calculate total number of usable hosts
+    const totalUsableHosts = calculateTotalUsableHosts(prefixLength);
 
     // Compile and return calculated information 
     const output = {
         subnetMask,
-
-    }
+        networkAddress,
+        broadcastAddress,
+        firstUsableIpv4Address,
+        lastUsableIpv4Address,
+        totalIpv4Addresses,
+        totalUsableHosts
+    };
     return output;
 }
