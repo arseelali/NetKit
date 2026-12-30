@@ -44,7 +44,7 @@ Static website written in plain HTML, CSS, and JavaScript. No additional framewo
 
 ## 🚀 Try it yourself
 
-Visit https://arseelali.github.com/NetKit/ for a live demo.
+Visit https://arseelali.github.io/NetKit/ for a live demo.
 
 Since this project uses ES6 modules, you need to launch a web server to use the application locally. 
 
@@ -96,7 +96,7 @@ Simply fork and PR and I will take a look at it ASAP.
 
 ## 📜 Documentation
 
-[See documentation here](https://arseelali.github.com/docs/)
+[See documentation here](https://arseelali.github.io/docs/)
 
 ## ⚖️ License
 
