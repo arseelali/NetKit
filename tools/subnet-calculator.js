@@ -15,7 +15,7 @@ export function calculateNetworkAddress(ipv4Address, subnetMask) {
     // Calculate network address by performing bitwise AND on each octet
     let networkAddressOctets = [];
     ipv4AddressOctets.forEach((e, i, a) => {
-        networkAddressOctets.push(e&&subnetMaskOctets[i]);
+        networkAddressOctets.push(e&subnetMaskOctets[i]);
     });
 
     // Merge and return complete network address
@@ -36,12 +36,12 @@ export function calculateBroadcastAddress(ipv4Address, subnetMask) {
 
     // Create wildcard mask octet list
     let wildcardMaskOctets = [];
-    subnetMask.forEach((e, i, a) => { wildcardMask.push(255 - e); });
+    subnetMaskOctets.forEach((e, i, a) => { wildcardMaskOctets.push(255 - e); });
 
     // Calculate broadcast address by performing bitwise OR on each IPv4 address and wildcard mask octet
     let broadcastAddressOctets = [];
     ipv4AddressOctets.forEach((e, i, a) => {
-        broadcastAddressOctets.push(e&&wildcardMaskOctets[i]);
+        broadcastAddressOctets.push(e|wildcardMaskOctets[i]);
     });
 
     // Merge and return complete broadcast address
