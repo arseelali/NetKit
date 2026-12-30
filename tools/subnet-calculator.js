@@ -114,7 +114,6 @@ export function calculateTotalUsableHosts(prefixLength) {
  * @param {string} cidr - Valid CIDR notation to calculate subnet information.
  * @returns {{ subnetMask: string, networkAddress: string, broadcastAddress: string|null, firstUsableIpv4Address: string, lastUsableIpv4Address: string, totalIpv4Addresses: number, totalUsableHosts: number }} JavaScript Object containing calculations from inputted CIDR.
  */
-
 export function calculateSubnet(cidr) {
     // Separate IPv4 address and prefix length
     const ipv4Address = getIpv4AddressFromCidr(cidr);
