@@ -100,9 +100,20 @@ export function calculateTotalIpv4Addresses(prefixLength) {
  * @returns {number} Number of usable hosts with inputted prefix length.
  */
 export function calculateTotalUsableHosts(prefixLength) {
+    // Catch edge cases
+    if (prefixLength === 31) return 2;
+    else if (prefixLength === 32) return 1;
+
     // Calculate and return total usable hosts by evaluating totalIpv4Addresses - 2
     return calculateTotalIpv4Addresses(prefixLength) - 2;
 }
+
+/**
+ * Calculate subnet information from inputted CIDR.
+ * 
+ * @param {string} cidr - Valid CIDR notation to calculate subnet information.
+ * @returns {{ subnetMask: string, networkAddress: string, broadcastAddress: string|null, firstUsableIpv4Address: string, lastUsableIpv4Address: string, totalIpv4Addresses: number, totalUsableHosts: number }} JavaScript Object containing calculations from inputted CIDR.
+ */
 
 export function calculateSubnet(cidr) {
     // Separate IPv4 address and prefix length
@@ -116,11 +127,18 @@ export function calculateSubnet(cidr) {
     const networkAddress = calculateNetworkAddress(ipv4Address, subnetMask);
 
     // Calculate broadcast address
-    const broadcastAddress = calculateBroadcastAddress(ipv4Address, subnetMask);
+    let broadcastAddress = calculateBroadcastAddress(ipv4Address, subnetMask);
+    if (prefixLength === 31 || prefixLength === 32) broadcastAddress = null;
 
     // Calculate first and last usable IPv4 addresses
-    const firstUsableIpv4Address = calculateFirstUsableIpv4Address(networkAddress);
-    const lastUsableIpv4Address = calculateLastUsableIpv4Address(broadcastAddress);
+    let firstUsableIpv4Address = calculateFirstUsableIpv4Address(networkAddress);
+    if (prefixLength === 31) firstUsableIpv4Address = networkAddress;
+    else if (prefixLength === 32) firstUsableIpv4Address = ipv4Address;
+
+    let lastUsableIpv4Address;
+    if (prefixLength === 31) lastUsableIpv4Address = calculateBroadcastAddress(ipv4Address, subnetMask);
+    else if (prefixLength === 32) lastUsableIpv4Address = ipv4Address;
+    else lastUsableIpv4Address = calculateLastUsableIpv4Address(broadcastAddress);
 
     // Calculate total number of IPv4 addresses
     const totalIpv4Addresses = calculateTotalIpv4Addresses(prefixLength);
