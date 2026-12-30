@@ -96,7 +96,7 @@ Simply fork and PR and I will take a look at it ASAP.
 
 ## 📜 Documentation
 
-[See documentation here](https://arseelali.github.io/docs/)
+[See documentation here](https://arseelali.github.io/NetKit/docs/)
 
 ## ⚖️ License
 
