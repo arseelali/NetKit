@@ -1,13 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark">
+    <link rel="stylesheet" href="terminal.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="script.js" defer></script>
     <title>NetKit - IP Networking Toolkit</title>
-</head>
-<body>
-    <h1>NetKit - IP Networking Toolkit</h1>
-    
-    <script type="module" src="script.js"></script>
-</body>
+  </head>
+  <body>
+    <main id="terminal-window" class="terminal-window" aria-label="Terminal">
+      <header class="titlebar">
+        <div class="window-controls" role="group" aria-label="Window controls">
+          <button
+            type="button"
+            id="close-window"
+            class="window-control close"
+            aria-label="Close window"
+            title="Close window"
+          >
+            <span aria-hidden="true">x</span>
+          </button>
+          <button
+            type="button"
+            id="minimize-window"
+            class="window-control minimize"
+            aria-label="Minimize window"
+            title="Minimize window"
+          >
+            <span aria-hidden="true">-</span>
+          </button>
+          <button
+            type="button"
+            id="expand-window"
+            class="window-control expand"
+            aria-label="Expand window"
+            title="Expand window"
+          >
+            <span aria-hidden="true">+</span>
+          </button>
+        </div>
+        <h1 class="window-title">NetKit - IP Networking Toolkit</h1>
+        <span class="session-label">Run <code>help</code> to see all commands</span>
+      </header>
+
+      <section id="terminal" class="terminal" aria-label="Terminal">
+        <div
+          id="output"
+          role="log"
+          aria-live="polite"
+          aria-relevant="additions"
+        >
+          <div class="terminal-note">NetKit - <span id="version-number"></span> | <a href="https://github.com/arseelali/NetKit/" target="_blank">GitHub Repo</a></div>
+        </div>
+        <form id="command-form" class="prompt-row" autocomplete="off">
+          <span id="prompt" class="prompt" aria-hidden="true"
+            >root@netkit ~ %</span
+          >
+          <input
+            type="text"
+            id="command"
+            aria-label="Terminal command"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="go"
+          />
+        </form>
+      </section>
+    </main>
+    <button type="button" id="reopen-window" class="reopen-window" hidden>Open Terminal</button>
+  </body>
 </html>
