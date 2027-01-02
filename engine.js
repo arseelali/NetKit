@@ -21,7 +21,7 @@ const prompt = document.getElementById("prompt");
 const history = [];
 let historyIndex = 0;
 let draft = "";
-
+let lastTabInput = null;
 let pendingInput = null;
 
 function scrollToBottom() {
@@ -31,7 +31,7 @@ function scrollToBottom() {
 function print(text, isError = false) {
     const line = document.createElement("div");
     line.className = isError ? "terminal-line error" : "terminal-line";
-    line.innerHTML = String(text);
+    line.textContent = String(text);
     output.appendChild(line);
     scrollToBottom();
 }
@@ -106,25 +106,43 @@ form.addEventListener("submit", (event) => {
 });
 
 input.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowUp") {
+    if (event.key !== "Tab") {
+        lastTabInput = null;
+    }
+    if (event.key === "ArrowUp" && pendingInput === null) {
         event.preventDefault();
         if (historyIndex === history.length) draft = input.value;
         if (historyIndex > 0) input.value = history[--historyIndex];
-    } else if (event.key === "ArrowDown") {
+    } else if (event.key === "ArrowDown" && pendingInput === null) {
         event.preventDefault();
         if (historyIndex < history.length) {
             historyIndex++;
             input.value = historyIndex === history.length ? draft : history[historyIndex];
         }
-    } else if (event.key === "Tab" && !event.shiftKey && /^\S+$/.test(input.value)) {
-        const matches = Object.keys(commands).filter(name => name.startsWith(input.value));
-        if (matches.length === 1 && matches[0] !== input.value) {
-            event.preventDefault();
+    } else if (event.key === "Tab" && !event.shiftKey && pendingInput === null && /^\S+$/.test(input.value)) {
+        event.preventDefault();
+
+        const matches = Object.keys(commands).filter(name => name.startsWith(input.value)).sort();
+
+        if (matches.length === 1) {
             input.value = matches[0] + " ";
+            lastTabInput = null;
+        } else if (matches.length > 1) {
+            if (lastTabInput === input.value) {
+                print(prompt.textContent + " " + input.value);
+                print(matches.join("    "));
+
+                lastTabInput = null;
+                focusInput();
+            } else {
+                lastTabInput = input.value;
+            }
+        } else {
+            lastTabInput = null;
         }
     } else if (event.ctrlKey && event.key.toLowerCase() === "l") {
         event.preventDefault();
-        commands.clear();
+        commands.clear([], { output });
         focusInput();
     }
 });
